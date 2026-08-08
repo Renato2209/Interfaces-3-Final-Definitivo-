@@ -1,0 +1,22 @@
+<nav class="navbar" *ngIf="usuario$ | async as usuario">
+  <div class="navbar__marca">
+    <span class="navbar__logo">DI3</span>
+    <span class="navbar__titulo">Gestión de Cursos y Usuarios</span>
+  </div>
+
+  <div class="navbar__usuario">
+    <div class="navbar__avatar">{{ usuario.nombre.charAt(0) }}</div>
+    <div class="navbar__info">
+      <span class="navbar__nombre">{{ usuario.nombre }}</span>
+      <span class="navbar__rol">{{ usuario.rol | rolLegible }}</span>
+    </div>
+    <button class="navbar__boton-salir" (click)="cerrarSesion()" title="Cerrar sesión">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+        <polyline points="16 17 21 12 16 7"></polyline>
+        <line x1="21" y1="12" x2="9" y2="12"></line>
+      </svg>
+      <span>Salir</span>
+    </button>
+  </div>
+</nav>

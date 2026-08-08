@@ -1,0 +1,37 @@
+<div class="cabecera">
+  <div>
+    <h2>Cursos</h2>
+    <p class="subtitulo">{{ cursos.length }} curso(s) disponibles este ciclo</p>
+  </div>
+  <!-- Solo admin y profesor pueden crear cursos (la directiva oculta el boton al estudiante) -->
+  <a *appPermiso="['admin', 'profesor']" routerLink="/cursos/nuevo" class="boton-primario">+ Nuevo curso</a>
+</div>
+
+<div class="aviso error" *ngIf="mensajeError">{{ mensajeError }}</div>
+<p *ngIf="cargando">Cargando cursos...</p>
+
+<div class="grilla" *ngIf="!cargando && cursos.length">
+  <article class="curso-card" *ngFor="let curso of cursos">
+    <div class="curso-card__imagen">
+      <img [src]="curso.imagen || 'https://picsum.photos/seed/curso-generico/600/400'" [alt]="curso.nombre" />
+      <span class="curso-card__ciclo">{{ curso.ciclo }}</span>
+    </div>
+
+    <div class="curso-card__cuerpo">
+      <h3>{{ curso.nombre }}</h3>
+      <p class="curso-card__descripcion">{{ curso.descripcion || 'Sin descripción disponible.' }}</p>
+
+      <div class="curso-card__meta">
+        <span>👨‍🏫 {{ curso.profesor }}</span>
+        <span>🎓 {{ curso.creditos }} créditos</span>
+      </div>
+
+      <div class="curso-card__acciones" *appPermiso="['admin', 'profesor']">
+        <a [routerLink]="['/cursos/editar', curso.id]">Editar</a>
+        <button *appPermiso="['admin']" (click)="eliminar(curso)">Eliminar</button>
+      </div>
+    </div>
+  </article>
+</div>
+
+<p *ngIf="!cargando && !cursos.length">No hay cursos registrados.</p>

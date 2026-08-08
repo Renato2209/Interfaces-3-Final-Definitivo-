@@ -1,0 +1,29 @@
+.panel-cabecera {
+  margin-bottom: 1.75rem;
+  p { color: var(--color-texto-suave); margin: 0; }
+}
+
+.tarjetas {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.tarjeta {
+  display: block;
+  background: var(--color-superficie);
+  border-radius: var(--radio);
+  padding: 1.5rem;
+  width: 260px;
+  text-decoration: none;
+  color: var(--color-texto);
+  box-shadow: var(--sombra);
+  transition: var(--transicion);
+  border-top: 3px solid var(--color-primario);
+
+  &:hover { transform: translateY(-4px); box-shadow: var(--sombra-hover); }
+
+  h3 { margin: 0 0 0.4rem; color: var(--color-secundario); font-size: 1.05rem; }
+  p { margin: 0 0 0.9rem; font-size: 0.85rem; color: var(--color-texto-suave); }
+
+  &__link { font-size: 0.8rem; font-weight: 600; color: var(--color-primario); }
+}

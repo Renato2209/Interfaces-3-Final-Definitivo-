@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --color-primario: #e11d74;
+  --color-primario-oscuro: #b8135d;
+  --color-primario-claro: #fce7f1;
+  --color-secundario: #1e1b3a;
+  --color-secundario-claro: #2c2853;
+  --color-fondo: #f6f6fb;
+  --color-superficie: #ffffff;
+  --color-texto: #1f2333;
+  --color-texto-suave: #6b7280;
+  --color-borde: #e6e6f0;
+  --color-exito: #16a34a;
+  --color-peligro: #dc2626;
+  --color-advertencia: #d97706;
+
+  --radio: 12px;
+  --radio-sm: 8px;
+  --sombra: 0 4px 14px rgba(30, 27, 58, 0.08);
+  --sombra-hover: 0 10px 25px rgba(30, 27, 58, 0.14);
+  --transicion: all 0.2s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+  color: var(--color-secundario);
+  margin: 0 0 0.5rem;
+}
+
+a {
+  color: var(--color-primario);
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Scrollbar sutil */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d8d8e6;
+  border-radius: 8px;
+}

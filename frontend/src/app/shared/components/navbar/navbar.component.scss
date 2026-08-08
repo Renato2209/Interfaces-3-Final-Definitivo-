@@ -1,0 +1,91 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.75rem;
+  background: linear-gradient(90deg, var(--color-secundario), var(--color-secundario-claro));
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+
+  &__marca {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  &__logo {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    background: var(--color-primario);
+    color: #fff;
+    padding: 0.3rem 0.65rem;
+    border-radius: var(--radio-sm);
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+  }
+
+  &__titulo {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: #e9e9f5;
+  }
+
+  &__usuario {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  &__avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--color-primario);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  &__nombre {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  &__rol {
+    font-size: 0.7rem;
+    color: #c9c8de;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  &__boton-salir {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    border-radius: var(--radio-sm);
+    padding: 0.45rem 0.85rem;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: var(--transicion);
+
+    &:hover {
+      background: var(--color-primario);
+      border-color: var(--color-primario);
+    }
+  }
+}

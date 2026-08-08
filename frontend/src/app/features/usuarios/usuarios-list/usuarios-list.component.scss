@@ -1,0 +1,117 @@
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 1.5rem;
+
+  .subtitulo {
+    margin: 0.2rem 0 0;
+    color: var(--color-texto-suave);
+    font-size: 0.85rem;
+  }
+}
+
+.boton-primario {
+  background: linear-gradient(90deg, var(--color-primario), var(--color-primario-oscuro));
+  color: #fff;
+  padding: 0.6rem 1.15rem;
+  border-radius: var(--radio-sm);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 6px 14px rgba(225, 29, 116, 0.28);
+  transition: var(--transicion);
+
+  &:hover { transform: translateY(-1px); }
+}
+
+.tabla-contenedor {
+  background: var(--color-superficie);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+
+  th, td {
+    text-align: left;
+    padding: 0.85rem 1.1rem;
+    font-size: 0.88rem;
+  }
+
+  thead th {
+    background: var(--color-fondo);
+    color: var(--color-texto-suave);
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  tbody tr {
+    border-top: 1px solid var(--color-borde);
+    transition: var(--transicion);
+
+    &:hover { background: var(--color-fondo); }
+  }
+
+  .usuario-celda {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 500;
+  }
+
+  .usuario-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--color-primario-claro);
+    color: var(--color-primario);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .badge-rol {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.2rem 0.65rem;
+    border-radius: 20px;
+    text-transform: capitalize;
+
+    &.admin { background: var(--color-primario-claro); color: var(--color-primario); }
+    &.profesor { background: #e8e5fb; color: #6d5bd0; }
+    &.estudiante { background: #dcf5f2; color: #0d8f8a; }
+  }
+
+  .acciones {
+    display: flex;
+    gap: 0.9rem;
+
+    a { color: var(--color-primario); font-weight: 600; text-decoration: none; }
+    button {
+      background: none;
+      border: none;
+      color: var(--color-peligro);
+      cursor: pointer;
+      padding: 0;
+      font-weight: 600;
+    }
+  }
+}
+
+.aviso.error {
+  background: #fde3e3;
+  color: #a3231f;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radio-sm);
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+}

@@ -1,0 +1,52 @@
+<h2>{{ modoEdicion ? 'Editar curso' : 'Nuevo curso' }}</h2>
+
+<form class="formulario" [formGroup]="formulario" (ngSubmit)="guardar()">
+  <div class="aviso error" *ngIf="mensajeError">{{ mensajeError }}</div>
+
+  <div class="formulario__grid">
+    <div class="formulario__campos">
+      <label>
+        Nombre del curso
+        <input type="text" formControlName="nombre" />
+      </label>
+
+      <label>
+        Descripción
+        <textarea formControlName="descripcion" rows="3" placeholder="Breve descripción del curso"></textarea>
+      </label>
+
+      <div class="formulario__fila">
+        <label>
+          Créditos
+          <input type="number" formControlName="creditos" />
+        </label>
+
+        <label>
+          Ciclo
+          <input type="text" formControlName="ciclo" placeholder="2025-II" />
+        </label>
+      </div>
+
+      <label>
+        Profesor
+        <input type="text" formControlName="profesor" />
+      </label>
+
+      <label>
+        URL de la imagen (opcional)
+        <input type="text" formControlName="imagen" placeholder="https://..." />
+        <small>Si lo dejas vacío, se asigna una imagen automáticamente.</small>
+      </label>
+    </div>
+
+    <div class="formulario__vista-previa">
+      <span class="formulario__vista-previa-titulo">Vista previa</span>
+      <img [src]="formulario.value.imagen || 'https://picsum.photos/seed/curso-preview/600/400'" alt="Vista previa del curso" />
+    </div>
+  </div>
+
+  <div class="acciones-form">
+    <button type="submit" [disabled]="cargando">Guardar</button>
+    <a routerLink="/cursos">Cancelar</a>
+  </div>
+</form>

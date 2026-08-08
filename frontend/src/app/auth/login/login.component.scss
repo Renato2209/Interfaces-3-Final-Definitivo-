@@ -1,0 +1,182 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  background: var(--color-secundario);
+}
+
+.login-panel {
+  flex: 1.1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(225, 29, 116, 0.35), transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(44, 40, 83, 0.9), transparent 60%),
+    linear-gradient(160deg, var(--color-secundario), #14122a);
+  color: #fff;
+
+  &__marca {
+    max-width: 420px;
+  }
+
+  &__logo {
+    display: inline-block;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    background: var(--color-primario);
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--radio-sm);
+    margin-bottom: 1.5rem;
+    letter-spacing: 1px;
+  }
+
+  h1 {
+    color: #fff;
+    font-size: 2.1rem;
+    line-height: 1.25;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    color: #c9c8de;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 900px) {
+    display: none;
+  }
+}
+
+.login-card {
+  flex: 0 0 420px;
+  background: #fff;
+  padding: 3rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.4rem;
+  }
+
+  .subtitulo {
+    margin: 0 0 1.5rem;
+    color: var(--color-texto-suave);
+    font-size: 0.88rem;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 1.1rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-texto);
+
+    input {
+      display: block;
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      margin-top: 0.35rem;
+      border: 1.5px solid var(--color-borde);
+      border-radius: var(--radio-sm);
+      box-sizing: border-box;
+      font-size: 0.9rem;
+      transition: var(--transicion);
+
+      &:focus {
+        outline: none;
+        border-color: var(--color-primario);
+        box-shadow: 0 0 0 3px var(--color-primario-claro);
+      }
+    }
+
+    small {
+      display: block;
+      margin-top: 0.3rem;
+      color: var(--color-peligro);
+      font-weight: 400;
+    }
+  }
+
+  button {
+    width: 100%;
+    padding: 0.8rem;
+    background: linear-gradient(90deg, var(--color-primario), var(--color-primario-oscuro));
+    color: #fff;
+    border: none;
+    border-radius: var(--radio-sm);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: var(--transicion);
+    box-shadow: 0 6px 16px rgba(225, 29, 116, 0.3);
+
+    &:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(225, 29, 116, 0.4);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+  }
+
+  .aviso {
+    background: #fff3cd;
+    color: #856404;
+    padding: 0.6rem 0.75rem;
+    border-radius: var(--radio-sm);
+    font-size: 0.8rem;
+    margin-bottom: 1.1rem;
+
+    &.error {
+      background: #fde3e3;
+      color: #a3231f;
+    }
+  }
+
+  .credenciales-demo {
+    margin-top: 1.5rem;
+    font-size: 0.78rem;
+    color: var(--color-texto-suave);
+    border-top: 1px dashed var(--color-borde);
+    padding-top: 1rem;
+
+    ul {
+      margin: 0.5rem 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 0.15rem 0.5rem;
+      border-radius: 20px;
+      color: #fff;
+      min-width: 68px;
+      text-align: center;
+
+      &.admin { background: var(--color-primario); }
+      &.profesor { background: #6d5bd0; }
+      &.estudiante { background: #0ea5a5; }
+    }
+  }
+}

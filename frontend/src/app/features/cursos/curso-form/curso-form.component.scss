@@ -1,0 +1,111 @@
+.formulario {
+  background: var(--color-superficie);
+  padding: 1.75rem;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  max-width: 720px;
+
+  &__grid {
+    display: flex;
+    gap: 2rem;
+  }
+
+  &__campos {
+    flex: 1;
+  }
+
+  &__fila {
+    display: flex;
+    gap: 1rem;
+
+    label { flex: 1; }
+  }
+
+  &__vista-previa {
+    width: 220px;
+    flex-shrink: 0;
+
+    &-titulo {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--color-texto-suave);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: var(--radio-sm);
+      border: 1px solid var(--color-borde);
+    }
+  }
+
+  label {
+    display: block;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+
+    input, textarea {
+      display: block;
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      margin-top: 0.3rem;
+      border: 1.5px solid var(--color-borde);
+      border-radius: var(--radio-sm);
+      box-sizing: border-box;
+      font-size: 0.88rem;
+      font-family: inherit;
+      transition: var(--transicion);
+
+      &:focus {
+        outline: none;
+        border-color: var(--color-primario);
+        box-shadow: 0 0 0 3px var(--color-primario-claro);
+      }
+    }
+
+    textarea { resize: vertical; }
+
+    small {
+      display: block;
+      margin-top: 0.3rem;
+      color: var(--color-texto-suave);
+      font-weight: 400;
+      font-size: 0.75rem;
+    }
+  }
+
+  .acciones-form {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 0.5rem;
+
+    button {
+      background: linear-gradient(90deg, var(--color-primario), var(--color-primario-oscuro));
+      color: #fff;
+      border: none;
+      padding: 0.65rem 1.5rem;
+      border-radius: var(--radio-sm);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    a { color: var(--color-texto-suave); font-size: 0.85rem; text-decoration: none; }
+  }
+
+  .aviso.error {
+    background: #fde3e3;
+    color: #a3231f;
+    padding: 0.6rem 0.85rem;
+    border-radius: var(--radio-sm);
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+  }
+}

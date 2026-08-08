@@ -1,0 +1,11 @@
+.layout__cuerpo {
+  display: flex;
+}
+
+.layout__contenido {
+  flex: 1;
+  padding: 2rem 2.25rem;
+  background: var(--color-fondo);
+  min-height: calc(100vh - 64px);
+  box-sizing: border-box;
+}

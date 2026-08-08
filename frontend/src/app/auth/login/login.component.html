@@ -1,0 +1,42 @@
+<div class="login-page">
+  <div class="login-panel">
+    <div class="login-panel__marca">
+      <span class="login-panel__logo">DI3</span>
+      <h1>Gestión de Cursos<br />y Usuarios</h1>
+      <p>Plataforma centralizada para administrar cursos, usuarios y el acceso seguro a la institución.</p>
+    </div>
+  </div>
+
+  <form class="login-card" [formGroup]="formulario" (ngSubmit)="enviar()">
+    <h2>Bienvenido de nuevo</h2>
+    <p class="subtitulo">Ingresa tus credenciales para continuar</p>
+
+    <div class="aviso" *ngIf="sesionExpirada">Tu sesión expiró. Vuelve a iniciar sesión.</div>
+    <div class="aviso error" *ngIf="mensajeError">{{ mensajeError }}</div>
+
+    <label>
+      Correo electrónico
+      <input type="email" formControlName="email" placeholder="admin@zegel.edu.pe" />
+      <small *ngIf="email?.invalid && email?.touched">Ingresa un correo válido.</small>
+    </label>
+
+    <label>
+      Contraseña
+      <input type="password" formControlName="password" placeholder="••••••••" />
+      <small *ngIf="password?.invalid && password?.touched">Mínimo 6 caracteres.</small>
+    </label>
+
+    <button type="submit" [disabled]="cargando">
+      {{ cargando ? 'Ingresando...' : 'Ingresar' }}
+    </button>
+
+    <!-- <div class="credenciales-demo">
+      <strong>Usuarios de prueba</strong> <span>(password: 123456)</span>
+      <ul>
+        <li><span class="badge admin">admin</span> admin&#64;zegel.edu.pe</li>
+        <li><span class="badge profesor">profesor</span> profesor&#64;zegel.edu.pe</li>
+        <li><span class="badge estudiante">estudiante</span> estudiante&#64;zegel.edu.pe</li>
+      </ul>
+    </div> -->
+  </form>
+</div>

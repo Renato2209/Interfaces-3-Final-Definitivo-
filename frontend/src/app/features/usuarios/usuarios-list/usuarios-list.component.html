@@ -1,0 +1,41 @@
+<div class="cabecera">
+  <div>
+    <h2>Usuarios</h2>
+    <p class="subtitulo">{{ usuarios.length }} usuario(s) registrados</p>
+  </div>
+  <a routerLink="/usuarios/nuevo" class="boton-primario">+ Nuevo usuario</a>
+</div>
+
+<div class="aviso error" *ngIf="mensajeError">{{ mensajeError }}</div>
+<p *ngIf="cargando">Cargando usuarios...</p>
+
+<div class="tabla-contenedor" *ngIf="!cargando && usuarios.length">
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Email</th>
+        <th>Rol</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let usuario of usuarios">
+        <td>
+          <div class="usuario-celda">
+            <span class="usuario-avatar">{{ usuario.nombre.charAt(0) }}</span>
+            {{ usuario.nombre }}
+          </div>
+        </td>
+        <td>{{ usuario.email }}</td>
+        <td><span class="badge-rol" [ngClass]="usuario.rol">{{ usuario.rol | rolLegible }}</span></td>
+        <td class="acciones">
+          <a [routerLink]="['/usuarios/editar', usuario.id]">Editar</a>
+          <button (click)="eliminar(usuario)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p *ngIf="!cargando && !usuarios.length">No hay usuarios registrados.</p>

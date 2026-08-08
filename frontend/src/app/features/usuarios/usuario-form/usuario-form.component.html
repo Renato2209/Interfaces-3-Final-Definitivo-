@@ -1,0 +1,34 @@
+<h2>{{ modoEdicion ? 'Editar usuario' : 'Nuevo usuario' }}</h2>
+
+<form class="formulario" [formGroup]="formulario" (ngSubmit)="guardar()">
+  <div class="aviso error" *ngIf="mensajeError">{{ mensajeError }}</div>
+
+  <label>
+    Nombre completo
+    <input type="text" formControlName="nombre" />
+  </label>
+
+  <label>
+    Correo electronico
+    <input type="email" formControlName="email" />
+  </label>
+
+  <label>
+    Contrasena {{ modoEdicion ? '(dejar en blanco para no cambiarla)' : '' }}
+    <input type="password" formControlName="password" />
+  </label>
+
+  <label>
+    Rol
+    <select formControlName="rol">
+      <option value="admin">Administrador</option>
+      <option value="profesor">Profesor</option>
+      <option value="estudiante">Estudiante</option>
+    </select>
+  </label>
+
+  <div class="acciones-form">
+    <button type="submit" [disabled]="cargando">Guardar</button>
+    <a routerLink="/usuarios">Cancelar</a>
+  </div>
+</form>

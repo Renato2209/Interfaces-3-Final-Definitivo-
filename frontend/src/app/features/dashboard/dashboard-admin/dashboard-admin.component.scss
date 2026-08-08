@@ -1,0 +1,81 @@
+.panel-cabecera {
+  margin-bottom: 1.75rem;
+
+  p { color: var(--color-texto-suave); margin: 0; }
+}
+
+.stats {
+  display: flex;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: var(--color-superficie);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 220px;
+
+  &__icono {
+    width: 46px;
+    height: 46px;
+    border-radius: var(--radio-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &.usuarios { background: var(--color-primario-claro); color: var(--color-primario); }
+    &.cursos { background: #e8e5fb; color: #6d5bd0; }
+  }
+
+  &__valor {
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-secundario);
+    line-height: 1.1;
+  }
+
+  &__etiqueta {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--color-texto-suave);
+  }
+}
+
+.tarjetas {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.tarjeta {
+  display: block;
+  background: var(--color-superficie);
+  border-radius: var(--radio);
+  padding: 1.5rem;
+  width: 260px;
+  text-decoration: none;
+  color: var(--color-texto);
+  box-shadow: var(--sombra);
+  transition: var(--transicion);
+  border-top: 3px solid var(--color-primario);
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra-hover);
+  }
+
+  h3 { margin: 0 0 0.4rem; color: var(--color-secundario); font-size: 1.05rem; }
+  p { margin: 0 0 0.9rem; font-size: 0.85rem; color: var(--color-texto-suave); }
+
+  &__link {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-primario);
+  }
+}
